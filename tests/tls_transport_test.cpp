@@ -14,7 +14,8 @@ int handshake = 1, tls_error;
 bool no_peer = false, live = false;
 }
 
-extern "C" int link_test_settimeofday(const struct timeval* now, const struct timezone*) {
+extern "C" int link_test_settimeofday(const struct timeval* now, const struct timezone*)
+    noexcept(noexcept(::link_test_settimeofday(now, nullptr))) {
     assert(now->tv_sec == january2025);
     return 0;
 }
