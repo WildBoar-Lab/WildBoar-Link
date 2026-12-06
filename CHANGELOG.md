@@ -2,185 +2,180 @@
 
 ## Unreleased
 
-- Добавлены общий код WBLP, базовый UART-сервис ESP32 и экран диагностики Flipper.
-- Добавлены проверки протокола и инструкция для первого подключения.
+- Make English the default for the README, release documentation and Link pages on WildBoar Hub.
+- Add a branded antenna mark for the README and site. Publish an English wiring diagram and Flipper interface previews.
 
-### 2026-12-05
+## 0.9.9-dev
 
-- Добавлена UART-утилита для проверки `HELLO`, `PING`, чтения показателей ESP32-S3 и завершения сессии. Поддерживается вывод обмена в режиме отладки.
-- Добавлен отдельный симулятор ESP32-S3 для macOS и Linux с задержкой, тайм-аутом, обрывом, повреждённым ответом, ошибкой CRC и несовместимой версией протокола.
-- Добавлены тесты совместимости с двоичными кадрами C-реализации WBLP и проверки UART-утилиты через псевдотерминал.
-- В чек-лист добавлена проверка ESP32-S3 отдельно от Flipper Zero. Проверка физического соединения остаётся открытой.
+- Join WPA/WPA2 Personal networks using WPA2, with WPA2 or stronger required by the module.
+- Explain why a network cannot be joined, including hidden SSID, unsupported security and missing module capabilities.
+- Publish the ZIP, standalone FAP and BIN downloads, USB installers, compatibility checks and clean-flash installation guide.
+- Add an experimental ESP32-S3 DevKitC-1 N8 build profile.
 
-### 0.2.0-dev
+## 0.9.8-dev
 
-- Добавлены управляемый с Flipper пассивный поиск Wi-Fi 2,4 ГГц и просмотр до 24 точек доступа за проход.
-- Экран Wi-Fi Security показывает SSID, BSSID, RSSI, канал и объявленный режим защиты. Открытый режим и WEP/WPA обозначены явно.
-- Расширен WBLP для опроса возможностей и пошаговой выдачи результатов. Исходные команды диагностики совместимы с предыдущей версией.
-- Поиск останавливается при отмене, закрытии сессии и потере связи. Добавлен сценарий аппаратной проверки Wi-Fi.
-- Добавлены тесты обработки Wi-Fi кадров и жизненного цикла поиска с тестовым драйвером. Собраны ESP32-S3, Official 1.5.1 и Momentum mntm-012.
+- Open Network Tools with OK from the connected screen. List gateway ping, IP range, DNS, TCP, mDNS and profiles by name.
+- Rename the Wi-Fi tab to Wi-Fi Networks and add a new 10 × 10 app icon for Flipper.
+- Add a Home shortcut for pin 1 power. Show the output state and confirm before enabling or disabling it.
 
-### 0.3.0-dev
+## 0.9.7-dev
 
-- Добавлены пассивный поиск Bluetooth LE и просмотр до 24 устройств на Flipper Zero.
-- Экран показывает имя из объявления, адрес, тип адреса и RSSI. В деталях показаны флаги, идентификатор компании и первый объявленный UUID сервиса, если они доступны.
-- Wi-Fi и BLE используют радиомодуль по очереди. При смене режима предыдущий поиск останавливается, а при отказе драйвера освободить радио новый поиск завершается ошибкой.
-- Добавлены тесты декодирования BLE-объявлений и пункты аппаратной проверки.
-- BLE-результаты сортируются по RSSI. Отсутствующее измерение обозначается как `RSSI n/a`. Тест переключения радио проверяет отказ драйвера и тайм-аут UART-сессии.
+- Start joining open or saved networks when OK is pressed. Open the keyboard for a new password.
+- Add Wi-Fi and BLE action menus for channel analysis, device details, services, rescanning and saved passwords.
+- Restore scan selection and loaded results on return. Retain loaded records from the first 48 entries when the module clears its scan. GATT browsing requires a fresh BLE scan.
+- Add a visible IP Range shortcut and document the built-in network checks.
 
-### 0.4.0-dev
+## 0.9.6-dev
 
-- Добавлен Signal Tracker для выбранной Wi-Fi-точки или BLE-устройства. График хранит последние 60 циклов, показывает пропуски, минимум, максимум, среднее и пик с начала сессии.
-- Добавлены пауза, настройка паузы между сканами, звуковая и вибрационная обратная связь, экспорт истории в CSV на microSD.
-- Добавлена сводка числа найденных точек по Wi-Fi-каналам.
-- Firmware ESP32-S3 использует прежний протокол сканирования. Для этой версии повторно используется образ из 0.3.0-dev. Добавлены тесты истории сигнала и сценарий аппаратной проверки.
+- Allow the UART utility to repeat complete HELLO/PING/SHUTDOWN sessions and report each session separately.
+- Add an explicitly confirmed HTTPS POST for a selected endpoint, with the host, path and fixed body shown before sending.
+- Add an offline preflight covering the release archive, hardware record, CI and owner approval.
+- Show IP Range results as replies arrive. Ignore late replies after cancellation and display a module timeout.
+- Add wiring instructions, an editable revision A adapter, an enclosure concept and a compiled DevKitC-1 N8 profile.
+- Add the four-wire revision B adapter with a disconnectable +5 V lead. Use Flipper pin 8 for ground in the wiring guides.
 
-### 0.4.1-dev
+## 0.9.5-dev
 
-- Снят постоянный лимит 24 Wi-Fi-записей для полного режима. ESP32 хранит результаты в PSRAM, при необходимости использует свободную внутреннюю память и сообщает отдельно число найденных и сохранённых записей.
-- Flipper читает список по 16-битным индексам. Точки с WPA/WPA2/WPA3 и другими режимами участвуют в том же пассивном поиске, что и открытые. Скрытые SSID остаются помечены.
-- При усечении списка экран показывает `Wi-Fi (partial)`, а сводка по каналам показывает точный счётчик. Длительное нажатие Up/Down ускоряет прокрутку.
-- Добавлены тесты выдачи более 255 записей, защищённой точки со скрытым SSID, нехватки памяти и обратной совместимости формата.
+- Add IP Range to Network Lab. It sends up to 32 sequential ICMP requests in the selected block of the connected IPv4 subnet and shows progress, replies and a cancel action.
 
-### 0.5.0-dev
+## 0.9.4-dev
 
-- Добавлен Network Lab с подключением к выбранной точке по BSSID. Поддерживаются открытые сети, WPA2 Personal, WPA3 Personal и WPA2/WPA3.
-- Добавлен ввод пароля на Flipper с маскированием, поддержкой регистра и знаков. Настройки драйвера Wi-Fi используются в RAM, без сохранения в NVS.
-- Экран показывает IPv4, шлюз и основной DNS после получения адреса. Добавлены отмена, ограничение времени подключения, обработка потери связи и отключение при завершении UART-сессии.
-- Добавлены тесты валидации запроса, конфигурации WPA3, ожидания DHCP, потери связи и освобождения радио.
+- Show the full build version on Home and test tab navigation and wraparound.
+- Verify GitHub Actions results and owner approval offline against the SHA-256 of the exact archive.
+- Add a Text mode to the HTTP path editor, showing up to 96 bytes of plain-text GET output when the response is HTTP 200 with valid headers.
+- Add a confirmed Forget action for a saved Wi-Fi network, including its backup record.
 
-### 0.5.1-dev
+## 0.9.3-dev
 
-- Network Lab отправляет до трёх ICMP Echo текущему IPv4-шлюзу и показывает число ответов и среднюю задержку.
-- Добавлен ввод имени и DNS A-запрос напрямую к основному IPv4 DNS сервера сети. Поддерживаются ответы с CNAME, результатом IPv4 и отсутствием A-записи.
-- Добавлены отмена и тайм-аут проверок с очисткой при обрыве Wi-Fi или UART и выходе из Network Lab.
-- Добавлены тесты DNS-кодека и диспетчера, включая неверный ID и вопрос, усечённые пакеты и указатели сжатия.
+- Add the Home, Wi-Fi, BLE, Saved and Hardware tab bar. Use Left/Right to highlight, OK to open and Back to return.
+- Update Home, tab hints and scan result layouts, including the active tab below the scan controls.
 
-### 0.5.2-dev
+## 0.9.2-dev
 
-- В Network Lab добавлена проверка одного TCP-адреса и порта с тайм-аутом, отменой и временем установления соединения.
-- DNS-результат можно подставить в TCP-проверку кнопкой OK. Для прямого ввода добавлена цифровая клавиатура.
-- Отдельно отображаются отказ, недоступный маршрут, ошибка и тайм-аут. Сокет закрывается при завершении, отмене и потере Wi-Fi или UART.
-- Добавлены проверки формата адреса, установления соединения через локальный тестовый порт, обработки ошибки SO_ERROR и диспетчера WBLP.
+- Store successfully used Wi-Fi networks and passwords on microSD. Reuse the password or enter a replacement on a later connection.
+- Bind entries to BSSID, SSID and security type. Recover interrupted writes using two format-versioned records with CRC.
 
-### 0.5.3-dev
+## 0.9.1-dev
 
-- Добавлена проверка HTTP/1.1 `HEAD /` для одного адреса и порта после успешного TCP-соединения. Отображаются итоговый HTTP-код и время ответа.
-- Для адреса, выбранного из DNS-результата, заголовок Host содержит исходное имя. Перенаправления отображаются как ответ сервера без повторного запроса.
-- Добавлены отмена, тайм-аут и тесты на локальном HTTP-сервере для промежуточного ответа, редиректа, кода 204 и повреждённой строки.
+- Verify the full embedded build version in both FAPs and the ESP32 image while packaging.
+- Tie the hardware acceptance record to the archive SHA-256 and verify logs and results separately for ESP32, Official and Momentum.
+- Show the server-reported response length for HTTP and HTTPS when Content-Length is valid.
+- Add confirmed, read-only BLE characteristic reads. Show up to 22 bytes in hex and close the connection afterward.
 
-### 0.5.4-dev
+## 0.9.0-dev
 
-- Добавлена отдельная проверка HTTPS HEAD с именем из DNS, SNI и проверкой цепочки по встроенному набору доверенных CA.
-- ESP32 проверяет даты сертификатов в полученной цепочке по времени Flipper. Это дополняет проверку доверия и имени в SDK Arduino ESP32.
-- На экране различаются HTTP-статус, отклонённый сертификат, ошибка TLS и недопустимое время. Ошибка TLS завершает проверку до отправки HTTP-запроса.
-- Добавлены тесты для просроченных и ещё не действующих сертификатов, отсутствующего сертификата, ошибки доверия и отсутствия перехода на открытый HTTP.
+- Measure a series of UART pings, read ESP32 counters and save self-test results as JSON. Test missing capabilities and failed self-tests in the simulator.
+- Show connection activity and clear old capabilities on an incompatible reply before reconnecting.
+- Browse UUIDs and properties for up to 12 GATT characteristics per service.
+- Add a path editor for HTTP and HTTPS HEAD/GET on a selected server.
+- Add offline verification of the ZIP, manifest and checksums. Include ESP32 and WBLP versions in the manifest.
 
-### 0.5.5-dev
+## 0.8.0-dev
 
-- Добавлен экран Local Services для HTTP, HTTPS, IPP и SSH, опубликованных через mDNS в локальной сети.
-- Показаны имя экземпляра, имя хоста, IPv4 и порт, если соответствующие записи присутствовали в ответе. В выдаче до 16 экземпляров за один запрос.
-- Добавлены проверка источника в текущей IPv4-подсети, ограничение ожидания и очистка результатов при остановке или потере соединения.
-- Добавлены тесты PTR/SRV/A, сжатых имён, повторных и усечённых ответов, а также диспетчера WBLP.
+- Add Hardware page indicators and Identify, which lights the ESP32 blue for two seconds and returns a UART acknowledgement.
+- Add manual HTTP/HTTPS GET checks showing method, status and latency. Keep certificate and hostname verification for HTTPS.
+- Add a hardware acceptance template and strengthen artifact validation.
+- Discover up to 24 GATT services after confirmation. Show each service's UUID and type.
+- Add the native 10 × 10 monochrome FAP icon, ZIP installation guide and draft Flipper Apps Catalog submission.
 
-### 0.5.6-dev
+## 0.7.0-dev
 
-- Добавлены локальные профили для TCP, HTTP и HTTPS. Сохранённый профиль повторяет выбранную проверку, для доменного имени заново запрашивает IPv4 и показывает последний результат.
-- Добавлены список до восьми профилей, обновление совпадающей записи и удаление с подтверждением.
-- Хранилище использует два чередующихся файла с версией формата, номером поколения и CRC. Незавершённая запись оставляет предыдущую целую копию доступной для чтения.
-- Добавлены тесты прерванной записи, повреждённого формата, переполнения и повторного HTTPS-запуска после смены IPv4 в DNS.
+- Add Hardware pages for ESP32 information, UART counters, ping and reset reason.
+- Run ESP32 CRC, WBLP codec and RAM self-tests from Flipper.
+- Add confirmed 5 V requests. Release power requested by Link on exit.
+- Add the original pixel icon and Home mascot.
+- Improve recovery for logs, settings, favorites and server profiles when a copy is damaged or uses a newer format.
+- Add the test runner, CI for ESP32 and two FAPs, and the archive packager.
 
-### 0.6.0-dev
+## 0.6.0-dev
 
-- Добавлен журнал запусков Wi-Fi, BLE и mDNS, подключения к Wi-Fi, диагностики сети и экспорта Signal Tracker. Журнал поддерживает фильтр, ограничение размера, удаление, очистку с подтверждением и CSV на microSD.
-- Добавлено избранное для Wi-Fi и BLE. Выбранную запись можно сохранить удержанием OK и затем открыть Signal Tracker из списка.
-- Сохраняются журналирование, лимит записей, интервал по умолчанию и режим обратной связи Signal Tracker.
-- Добавлено хранилище с версией, CRC и двумя копиями для восстановления после прерванной записи. Профили серверов предыдущей версии сохраняют свой формат.
-- Добавлены тесты заполнения и очистки журнала, удаления из кольца, повтора избранного, восстановления после оборванной записи и экспорта CSV.
+- Log Wi-Fi, BLE, mDNS, connection, diagnostics and Signal Tracker activity. Add filters, size limits, confirmed deletion and microSD CSV export.
+- Save Wi-Fi and BLE favorites with a long OK and reopen Signal Tracker from the list.
+- Save log limits, the default tracking interval and feedback mode.
+- Add versioned, CRC-checked recovery copies for stored data while preserving the existing server profile format.
+- Test full logs, ring deletion, favorites, interrupted writes and CSV export.
 
-### 0.7.0-dev
+## 0.5.6-dev
 
-- Добавлен экран Hardware с данными ESP32, счётчиками UART с обеих сторон, замером PING и причиной последнего сброса модуля.
-- Добавлен запускаемый с Flipper самотест ESP32 для CRC, кодека WBLP и участка RAM.
-- Добавлены просмотр состояния GPIO 5 В, запрос с подтверждением и освобождение запрошенного приложением питания при выходе.
-- Добавлены оригинальная пиксельная иконка и маскот на главном экране.
-- Улучшено восстановление журнала, настроек, избранного и серверных профилей при проблемах с одной копией или более новой версией её формата.
-- Добавлены сценарий тестов, CI для ESP32 и двух FAP и упаковщик с манифестом и контрольными суммами.
-- Управление LED и испытания физических UART, радио и питания остаются открытыми.
+- Save up to eight TCP, HTTP and HTTPS profiles. Resolve hostnames again when rerunning a profile, and show the latest result.
+- Add matching-entry updates and confirmed removal.
+- Alternate two versioned copies with generation counters and CRC so interrupted writes leave a readable copy.
+- Test interrupted writes, corrupt and full stores and HTTPS profile reuse after a DNS address change.
 
-### 0.8.0-dev
+## 0.5.5-dev
 
-- В Hardware добавлены индикатор страниц и команда Identify для синей подсветки ESP32 на две секунды. Команда подтверждается модулем по UART.
-- В Network Lab добавлена ручная проверка HTTP и HTTPS через GET для выбранного адреса. Экран показывает метод, статус и задержку. HTTPS использует прежнюю проверку сертификата и имени.
-- Добавлен шаблон аппаратной приёмки и усилена проверка образов ESP32 и FAP перед упаковкой.
-- В BLE добавлено обнаружение до 24 служб GATT на выбранном устройстве после подтверждения. Список показывает UUID и тип службы.
-- Иконка приведена к формату 10 × 10, 1 бит. Добавлены инструкция в ZIP и черновик заявки в Flipper Apps Catalog.
+- Browse HTTP, HTTPS, IPP and SSH services advertised through mDNS on the local network.
+- Show the instance, host, IPv4 address and port when available, with up to 16 results per query.
+- Check that replies come from the current subnet, limit the request time and clear results on stop or disconnect.
+- Test PTR/SRV/A records, compressed names, duplicate and truncated responses, and WBLP dispatch.
 
-### 0.9.0-dev
+## 0.5.4-dev
 
-- Утилита UART умеет измерять серию PING, читать счётчики ESP32 и сохранять результаты аппаратного самотеста в JSON.
-- Добавлены проверки утилиты на симуляторе для модуля без этой возможности и для ошибки самотеста.
-- Экран ожидания показывает активность подключения. При несовместимом ответе очищаются возможности предыдущего модуля, чтобы повторное подключение начиналось с нового обмена.
-- В GATT добавлен просмотр UUID и свойств до 12 характеристик выбранной службы. Значения характеристик в этой версии не читаются.
-- В Network Lab добавлен ввод пути для HTTP и HTTPS HEAD/GET на уже выбранном сервере.
-- Добавлена офлайн-проверка ZIP, манифеста и контрольных сумм. Манифест указывает версии прошивки ESP32 и WBLP.
+- Add HTTPS HEAD with DNS hostname, SNI and a built-in trusted CA set.
+- Check chain validity dates using the Flipper clock in addition to the SDK's trust and hostname checks.
+- Distinguish HTTP status, certificate rejection, TLS errors and invalid time. Abort before HTTP if TLS fails.
+- Test expired, premature, missing and untrusted certificates and verify that HTTPS does not fall back to HTTP.
 
-### 0.9.1-dev
+## 0.5.3-dev
 
-- Упаковщик сверяет полную версию, вшитую в оба FAP и образ ESP32. Это позволяет отбраковать старый артефакт даже при совпадении номера major.minor.
-- Добавлена форма аппаратной приёмки с привязкой к SHA-256 архива. Утилита отдельно проверяет сценарии ESP32, Official и Momentum и целостность приложенных журналов.
-- HTTP и HTTPS показывают заявленный размер ответа, если сервер прислал корректный Content-Length.
-- В BLE GATT добавлено ручное чтение выбранной характеристики. Flipper показывает до 22 байт в HEX, команда требует повторного подтверждения и закрывает BLE-соединение по завершении.
+- Add HTTP/1.1 HEAD for one selected address and port after a successful TCP check. Show the final status and latency.
+- Preserve the DNS name in the Host header and display redirects without following them.
+- Test cancellation, timeouts, interim responses, redirects, HTTP 204 and malformed status lines.
 
-### 0.9.2-dev
+## 0.5.2-dev
 
-- После успешного подключения Link сохраняет Wi-Fi сеть и пароль на microSD. При повторном выборе сети доступны подключение с сохранённым паролем и ввод нового.
-- Записи привязаны к BSSID, SSID и типу защиты. Две копии с версией формата и CRC позволяют восстановить запись после прерванной записи.
+- Check one TCP address and port with cancellation, timeout and connection timing.
+- Open TCP from a DNS result or use the numeric keyboard.
+- Distinguish refusal, no route, error and timeout. Close the socket on completion, cancellation or link loss.
+- Test address parsing, loopback connections, SO_ERROR and WBLP dispatch.
 
-### 0.9.3-dev
+## 0.5.1-dev
 
-- Добавлена нижняя панель Home, Wi-Fi, BLE, Saved и Hardware. Left и Right переключают вкладки, OK открывает раздел, Back возвращает фокус к панели.
-- Обновлены главный экран, подсказки вкладок и компоновка результатов Wi-Fi и BLE. На экране сканирования активная вкладка видна под подсказкой управления.
+- Send up to three ICMP Echo requests to the current IPv4 gateway and show reply count and mean latency.
+- Query the network DNS server for A records, with CNAME and no-address handling.
+- Cancel diagnostics on timeout, link loss and leaving Network Lab.
+- Test incorrect DNS IDs or questions, truncated replies and name compression.
 
-### 0.9.4-dev
+## 0.5.0-dev
 
-- На главном экране видна полная версия сборки. Добавлена проверка навигации и циклического перехода между вкладками.
-- Добавлена офлайн-сверка успешного GitHub Actions и подтверждения владельца с хешем конкретного архива.
-- В редакторе HTTP-пути добавлен режим Text. Он показывает до 96 байт обычного текста ответа GET при HTTP 200 и корректных заголовках.
-- На экране сохранённой Wi-Fi сети появилась команда Forget с подтверждением. Она удаляет данные выбранной точки с microSD, включая резервную копию.
+- Add Network Lab and join a selected AP by BSSID. Support open, WPA2 Personal, WPA3 Personal and WPA2/WPA3 Personal.
+- Add masked password entry with case and punctuation, and keep Wi-Fi driver settings in RAM.
+- Show IPv4, gateway and primary DNS after DHCP. Add timeout, cancellation and disconnect on session loss.
+- Test request validation, WPA3 configuration, DHCP, link loss and radio cleanup.
 
-### 0.9.5-dev
+## 0.4.1-dev
 
-- В Network Lab добавлен IP Range. Проверка выполняет до 32 последовательных ICMP-запросов в выбранном блоке подключённой IPv4-подсети. Показаны ход проверки и ответившие адреса. Проверку можно отменить.
+- Remove the fixed 24-entry limit for full Wi-Fi scans. Store results in PSRAM with internal RAM fallback and report detected and retained totals.
+- Use 16-bit indexes. Include secured networks in passive scans and label hidden SSIDs.
+- Show partial results and a channel summary. Hold Up/Down to scroll faster.
+- Test more than 255 records, hidden secured APs, allocation pressure and backward compatibility.
 
-### 0.9.6-dev
+## 0.4.0-dev
 
-- Утилита UART получила режим нескольких полных сессий HELLO/PING/SHUTDOWN и отдельный отчёт о каждой сессии.
-- В Network Lab добавлен ручной POST для выбранного HTTPS API с показом адреса, пути и фиксированного тела перед подтверждением.
-- Добавлена единая офлайн-проверка комплекта, протокола аппаратной приёмки, CI и подтверждения владельца.
-- В IP Range результаты доступны во время проверки. Отмена защищена от запоздалых ответов, а при потере ответа модуля видна причина сбоя.
+- Track a selected Wi-Fi AP or BLE device. Graph the last 60 cycles, gaps and session min/max/mean/peak.
+- Add pause, sample interval settings, sound and vibration, and microSD CSV export.
+- Show Wi-Fi results grouped by channel.
+- Reuse the 0.3.0-dev module image. Add history tests and a bench procedure.
 
-- Добавлены инструкция по подключению, схема жгутов, редактируемая плата-переходник rev A и концепт корпуса. Проверена сборка профиля DevKitC-1 N8.
+## 0.3.0-dev
 
-- В документацию добавлен вариант питания от Flipper по четвёртой жиле. Для него подготовлен переходник rev B с размыкаемой линией +5 В.
+- Passively scan Bluetooth LE and browse up to 24 devices.
+- Show advertised name, address, type, RSSI, flags, Company ID and the first advertised service UUID when available.
+- Coordinate Wi-Fi/BLE ownership. Stop the previous scan when switching and report radio release failures.
+- Sort BLE results by RSSI and show missing values as RSSI n/a.
+- Test advertisement decoding, scan transitions, driver errors and UART session timeout.
 
-- В инструкции и рисунках жгута контакт Flipper 8 (GND) указан как основной.
+## 0.2.0-dev
 
-### 0.9.7-dev
+- Passively scan 2.4 GHz Wi-Fi and display up to 24 results per scan.
+- Show SSID, BSSID, RSSI, channel and advertised security.
+- Extend WBLP with capability discovery and indexed scan results while preserving existing diagnostics.
+- Stop scanning on cancel, session closure or link loss.
+- Test Wi-Fi frames and scan lifecycle. Build for ESP32-S3, Official 1.5.1 and Momentum mntm-012.
 
-- OK на выбранной сети сразу запускает подключение к открытой сети или использует пароль с microSD. Для нового пароля открывается клавиатура.
-- Добавлено меню действий Wi-Fi и BLE. Оно открывает анализ каналов, детали и сервисы BLE, повторный поиск и управление сохранённым паролем.
-- Wi-Fi и BLE сохраняют результаты и позицию при возврате из меню и вложенных экранов. После очистки результатов на ESP32 остаются загруженные записи из первых 48. Чтение сервисов BLE требует свежего сканирования.
-- На экране подключения показана подсказка для IP Range. В README описаны пинг шлюза, диапазон IP, DNS, TCP и mDNS.
+## Foundation · 2026-12-05
 
-### 0.9.8-dev
-
-- На экране подключения кнопка OK открывает меню Network Tools. Пинг шлюза, поиск ответивших IP, DNS, TCP, mDNS и профили перечислены по имени.
-- Вкладка Wi-Fi называется Wi-Fi Networks, а у приложения появилась новая пиксельная иконка Wi-Fi для меню Flipper.
-- На главном экране добавлен переход к GPIO 5V по Down. Доступны включение и выключение пина 1 с подтверждением и отображением состояния выхода.
-
-### 0.9.9-dev
-
-- Wi-Fi с объявленным режимом WPA/WPA2 Personal доступен для подключения через WPA2. ESP32 продолжает требовать WPA2 или выше для такого подключения.
-- Меню объясняет, почему подключение недоступно: скрытый SSID, неподдерживаемый режим защиты или отсутствие поддержки подключения на модуле.
-- Для публичного релиза добавлены инструкции установки по USB и из ZIP, проверка совместимости перед полной очисткой ESP32 и профиль сборки DevKitC-1 N8.
+- Add the shared WBLP codec, ESP32 UART service and Flipper diagnostics screen.
+- Add UART tools for HELLO, PING, module information and session shutdown.
+- Add a macOS/Linux simulator with delay, timeout, disconnect, damaged replies, CRC errors and incompatible protocol versions.
+- Add C frame compatibility tests, pseudoterminal tests and a standalone ESP32 bench procedure.

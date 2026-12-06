@@ -1,10 +1,10 @@
-# Сборка и допуск к релизу WildBoar Link
+# Build and release readiness
 
-CI собирает ESP32-S3 отдельно от приложений Flipper Zero. Для приложений закреплены SDK Official 1.5.1 (API 88.2) и Momentum mntm-012 (API 87.1). CI проверяет SHA‑256 скачанного SDK и передаёт проверенный архив в uFBT. [Official 1.5.1](https://update.flipperzero.one/builds/firmware/1.5.1/) · [Momentum mntm-012](https://github.com/Next-Flip/Momentum-Firmware/releases/tag/mntm-012)
+CI builds ESP32 separately from the two Flipper FAPs. The SDKs are Official 1.5.1 (API 88.2) and Momentum mntm-012 (API 87.1). CI verifies each SDK download by SHA-256 before passing it to uFBT.
 
-## Проверки без устройств
+## Host checks
 
-Требуются Python 3.11, pyserial 3.5 и компиляторы C/C++.
+Use Python 3.11, pyserial 3.5 and C/C++ compilers.
 
 ```sh
 python3 -m pip install pyserial==3.5
@@ -12,83 +12,64 @@ bash tools/release/host-tests.sh
 WILDBOAR_LOOPBACK_TESTS=1 bash tools/release/host-tests.sh
 ```
 
-Вторая команда тестирует протокол, радиосценарии, диагностику, TLS и хранение данных с заглушками устройств. Последняя команда дополнительно проверяет TCP и HTTP на локальных сокетах. На машине, где песочница запрещает сокеты, эти тесты можно выполнить в обычном терминале или CI.
+The loopback suite requires local sockets and adds TCP/HTTP integration coverage.
 
-## Сборка архива
+## Build the package
 
-Соберите прошивку через PlatformIO 6.1.18 и два приложения через uFBT 0.2.6. Для каждого приложения используйте отдельное SDK, а перед вторым запуском сохраните результат первого. CI выполняет эти сборки в разных заданиях. Затем установите esptool 4.9.0 в окружение упаковщика и запустите из корня проекта:
+Use PlatformIO 6.1.18, uFBT 0.2.6 and esptool 4.9.0. Build each FAP with a separate SDK, retaining both output files.
 
 ```sh
 pio run --project-dir firmware --environment freenove-n8r8
 python3 -m pip install esptool==4.9.0
 python3 tools/release/package.py \
   --build-dir firmware/.pio/build/freenove-n8r8 \
-  --boot-app0 "${PLATFORMIO_CORE_DIR:-$HOME/.platformio}/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
+  --boot-app0 "/path/to/boot_app0.bin" \
   --official-fap /path/to/official/wildboar_link.fap \
   --momentum-fap /path/to/momentum/wildboar_link.fap \
-  --output-dir /path/to/package
+  --source-revision "$(git rev-parse HEAD)" \
+  --output-dir builds/0.9.9-dev
 ```
 
-В архив входят два FAP, полный образ ESP32-S3 для записи по адресу `0x0`, инструкция INSTALL.md, `manifest.json` и `SHA256SUMS`. Отдельный файл `.zip.sha256` проверяет архив целиком. Упаковщик сверяет название, версию, API и модель Flipper в метаданных FAP, проверяет заголовки образов ESP32-S3 и границы разделов N8R8. В архиве фиксированы порядок файлов и время записи. Два запуска с одинаковыми двоичными файлами, версией и идентификатором коммита дают одинаковые архивы. Для архива из Git укажите `--source-revision` с полным хешем коммита. Начиная с 0.9.1-dev, упаковщик также сверяет точную версию по идентификатору внутри каждого двоичного файла. При изменении версии обновите `VERSION` и `protocol/shared/link_build.h`.
+The archive contains both FAPs, the complete Freenove image at 0x0, INSTALL.md, a manifest and SHA-256 sums. The packager validates ELF metadata, target/API/version headers, ESP32 image segments and partition bounds. ZIP timestamps and file ordering are deterministic. Update `VERSION`, `protocol/shared/link_build.h` and the changelog together. If major/minor changes, update `flipper/application.fam` too.
 
-## Офлайн-проверка архива
-
-Сохрани ZIP и файл `.zip.sha256` из доверенного источника в одной папке.
-Проверку можно запустить без распаковки и без сети:
+Keep ZIP and .zip.sha256 from a trusted source in the same directory. Verify offline with:
 
 ```sh
-python3 tools/release/verify.py builds/0.9.1-dev/wildboar-link-0.9.1-dev.zip   --expected-version 0.9.1-dev
+python3 tools/release/verify.py "$ARCHIVE" --expected-version 0.9.9-dev
 ```
 
-Команда сверяет SHA-256 архива и вложенных файлов, версию и метаданные
-комплекта. Доверие к контрольной сумме определяется её источником.
+## CI and owner approval
 
-## Проверка CI и согласования владельца
-
-Скачайте артефакт `wildboar-link-package` из успешного запуска **WildBoar Link CI**. Используйте ZIP и соседний `.zip.sha256` из этого артефакта. Сохраните данные того же запуска:
+Use the ZIP and checksum from the successful **WildBoar Link CI** artifact `wildboar-link-package`. Record the same run and review the package, hardware evidence and CI before signing off.
 
 ```sh
 gh run view "$RUN_ID" --repo "$REPOSITORY" \
   --json url,workflowName,headSha,event,status,conclusion,jobs > ci-run.json
-```
-
-Затем можно работать офлайн. Подставьте путь к скачанному ZIP в `ARCHIVE`, а в `REPOSITORY` укажите репозиторий GitHub в формате `OWNER/REPO`.
-
-```sh
 python3 tools/release/software_signoff.py init "$ARCHIVE" \
   --repository "$REPOSITORY" --ci ci-run.json > owner-approval.json
 python3 tools/release/software_signoff.py check "$ARCHIVE" \
   --repository "$REPOSITORY" --ci ci-run.json --approval owner-approval.json
 ```
 
-Перед второй командой владелец сверяет источник CI, аппаратный протокол и SHA-256 архива, затем заполняет `owner`, `approved_at` с часовым поясом и `publication_approved`. Проверка сопоставляет архив, коммит CI, результаты пяти обязательных заданий и решение, записанное владельцем. Оператор отдельно подтверждает происхождение записей. [Справка GitHub CLI для `gh run view`](https://cli.github.com/manual/gh_run_view)
+Set `owner`, `approved_at` with its time zone, and `publication_approved` after review. Software signoff checks the archive, CI commit, required jobs and recorded decision. The operator confirms the evidence source.
 
-## Аппаратный допуск 1.0.0
+## Hardware acceptance
 
-Прогоните [чек-лист на физических устройствах](hardware-check.md) с теми же артефактами, которые пойдут в релиз. Запишите версию, SHA‑256 артефактов, модель модуля, прошивки Flipper, дату и результаты в [протокол аппаратной приёмки](hardware-acceptance-template.md). Проверьте оба FAP, подключение и восстановление UART, сканирование Wi‑Fi и BLE, подключение к своей Wi‑Fi сети, DNS, TCP, HTTP, TLS, mDNS, сохранение данных, восстановление после сбоя питания и аппаратную диагностику.
-
-Для машинной проверки протокола создай форму для конкретного ZIP:
+Run the [hardware checklist](hardware-check.md) on the exact release artifacts. Attach logs or screenshots with their SHA-256 digests. The [bench record](hardware-acceptance-template.md) describes required evidence.
 
 ```sh
-python3 tools/release/acceptance.py init builds/0.9.1-dev/wildboar-link-0.9.1-dev.zip > acceptance.json
-python3 tools/release/acceptance.py check builds/0.9.1-dev/wildboar-link-0.9.1-dev.zip acceptance.json
+python3 tools/release/acceptance.py init "$ARCHIVE" > acceptance.json
+python3 tools/release/acceptance.py check "$ARCHIVE" acceptance.json
 ```
 
-Укажи результаты ESP32, Official и Momentum. Для каждой выполненной
-проверки приложи журнал или снимок и его SHA-256. Пути к файлам указываются
-относительно формы. Проверка покажет незаполненные сценарии, ошибки и
-расхождения контрольных сумм. Результаты испытаний затем сверяет оператор.
+Complete ESP32, Official and Momentum results. Evidence paths are relative to the JSON form. The default package manifest records `hardware_verified: false`. Unsuffixed versions such as 1.0.0 are packaged with an `-unverified` archive suffix until stable publication is approved separately.
 
-До прохождения аппаратного прогона упаковщик сохраняет `hardware_verified: false`. Для версии без суффикса, например `1.0.0`, он помечает имя архива суффиксом `-unverified`. GitHub Actions сохраняет результаты сборки как артефакты CI. Публикация стабильного релиза остаётся отдельным действием после аппаратной приёмки.
-
-Для подачи в каталог подготовлен [черновик манифеста](catalog-submission.md).
-
-## Общая проверка перед релизом
+## Preflight
 
 ```sh
-python3 tools/release/preflight.py "$ARCHIVE" --expected-version 0.9.6-dev   --hardware-record acceptance.json --repository OWNER/REPO   --ci ci-run.json --approval owner-approval.json
+python3 tools/release/preflight.py "$ARCHIVE" --expected-version 0.9.9-dev \
+  --hardware-record acceptance.json --repository OWNER/REPO \
+  --ci ci-run.json --approval owner-approval.json
 ```
 
-Без дополнительных файлов команда проверяет архив и перечисляет
-недостающие результаты аппаратной приёмки, CI и подтверждения владельца.
-Оператор сверяет доказательства перед выпуском.
+Without complete evidence, preflight reports which items remain. See the [draft Apps Catalog submission](catalog-submission.md) for distribution requirements.

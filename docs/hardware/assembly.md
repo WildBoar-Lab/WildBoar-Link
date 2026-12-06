@@ -1,166 +1,44 @@
-# Сборка модуля WildBoar Link
+# Build a WildBoar Link module
 
-Для первого запуска нужны Flipper Zero, Freenove ESP32-S3 WROOM FNK0085
-N8R8, три сигнальных провода и USB-кабель питания для ESP32. В текущем
-комплекте собрана прошивка для Freenove N8R8. Физический стенд ещё не
-прошёл приёмку.
+Start with a Flipper Zero, a **Freenove FNK0085 ESP32-S3 WROOM N8R8**, three jumper wires and an ESP32 USB data cable. For a permanent adapter, use the KiCad files below. The PCB and enclosure are prototype designs.
 
-![Сборка на проводах и переходник в корпусе](../images/link-adapter-stages.png)
+![Prototype wiring and enclosure concepts](../images/link-adapter-stages.png)
 
-## Четыре провода с питанием от Flipper
+## Three wires with separate USB power
 
-В этом варианте Flipper питает ESP32. Подключай при отключённых источниках.
+Disconnect power before wiring. Use **3.3 V UART**, 115200 baud, 8N1, without RTS/CTS.
 
-| Flipper Zero | Freenove ESP32-S3 N8R8 |
-| --- | --- |
-| 1, +5 В | Подтверждённый вход 5 В отладочной платы |
-| 8, GND | GND |
-| 13, TX | GPIO21 (RX) |
-| 14, RX | GPIO47 (TX) |
+- **Flipper pin 13 TX (PB6) → ESP32 GPIO21 RX**
+- **Flipper pin 14 RX (PB7) ← ESP32 GPIO47 TX**
+- **Flipper pin 8 GND ↔ ESP32 GND**
 
-GPIO21 и GPIO47 — логика **3,3 В**, питание идёт отдельной жилой. Сверь
-по схеме ревизии, что контакт **5V** принимает питание. Не подавай 5 В
-на контакты 3V3, 7–9V или на GPIO. Если назначение площадки 5V неизвестно,
-сначала используй вариант с отдельным USB ниже.
+Leave Flipper pins 1 and 9 disconnected when ESP32 has its own USB power. Use the numbered GPIO21 and GPIO47 pins. The U0TX and U0RX labels refer to another UART. Check the actual board revision and verify the harness with a continuity meter. [Flipper GPIO](https://docs.flipper.net/zero/gpio-and-modules) · [Freenove pinout](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board/blob/main/ESP32S3_Pinout.png)
 
-Отключи оба USB-кабеля от ESP32 перед подключением жилы +5 В от Flipper.
-Сначала измерь напряжение и полярность на конце жгута без подключённой ESP32.
-Затем отключи выход, подключи проверенный жгут и включи в WildBoar Link
-**Home → Down: 5V → OK**, подтверди включение. Проверь PING и
-устойчивость питания при запуске Wi‑Fi. Перед прошивкой ESP32 по USB
-сними перемычку JP1 или физически отсоедини жилу +5 В.
-[Питание GPIO Flipper](https://docs.flipper.net/zero/gpio-and-modules#5-v-power-pin-1) ·
-[Распиновка Freenove](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board/blob/main/ESP32S3_Pinout.png) ·
-[Документация питания Freenove](https://docs.freenove.com/projects/fnk0085/en/latest/fnk0085/codes/C/Preface.html)
+Flash ESP32 and install the appropriate FAP following the [installation guide](../install.md). Connect ESP32 USB power, open Link and wait for **ESP32-S3 connected**. Select **Hardware → Flipper UART** and press OK. If it times out, check power, common ground and the crossed UART lines. GPIO48 drives the Freenove RGB LED for Identify and needs no Flipper connection.
 
-[Переходник с питанием rev B](wildboar-link-uart-adapter-rev-b.kicad_pcb)
-использует два разъёма **1 × 4, шаг 2,54 мм**. На обоих разъёмах
-позиции 1–4 идут как GND, первая сигнальная линия, вторая сигнальная
-линия и +5 В. Позиция 1 переходника соединяется с контактом GND 8
-Flipper. Позиция 2 — Flipper TX / ESP RX, позиция 3 — Flipper RX /
-ESP TX. **JP1 оставляется разомкнутым** при USB-питании и замыкается
-съёмной перемычкой для питания от Flipper. Перемычка не является
-защитой от одновременного подключения двух источников. Прототип и 5 В
-под нагрузкой ещё не проверены физически.
+## Four wires with power from Flipper
 
-![Четырёхпроводное подключение WildBoar Link](../images/link-power-wiring.png)
+With both devices unpowered, add **Flipper pin 1 (+5 V) → the ESP32 board's documented 5 V input**. Verify the input designation on the board schematic. Use a separate USB supply if the 5 V pin cannot be identified. The data wires still use 3.3 V logic.
 
-## Первый запуск с отдельным USB-питанием
+![Four-wire diagram with Flipper power and JP1](../images/link-power-wiring.png)
 
-Подключай с отключённым питанием. **Обе стороны UART используют 3,3 В**.
-Пины ниже обозначены номерами на колодке Flipper и номерами GPIO на ESP32.
-Для этого жгута используй GND 8 на той же колодке Flipper, что и +5 В.
+Unplug all ESP32 USB connections before closing JP1 or connecting the 5 V wire. Check continuity, voltage and polarity on the harness before attaching ESP32. When Flipper runs on battery, use **Home → Down: 5V → OK**. When Flipper runs on USB, USB supplies pin 1 directly. Open JP1 or disconnect the 5 V wire before programming ESP32 over USB. JP1 is a manual disconnect. [Flipper pin 1 power](https://docs.flipper.net/zero/gpio-and-modules#5-v-power-pin-1) · [Freenove board documentation](https://docs.freenove.com/projects/fnk0085/en/latest/fnk0085/codes/C/Preface.html)
 
-| Flipper Zero | Freenove FNK0085 | Сигнал |
-| --- | --- | --- |
-| 13, USART TX (PB6) | GPIO21 | Выход Flipper → вход ESP32 UART1 RX |
-| 14, USART RX (PB7) | GPIO47 | Вход Flipper ← выход ESP32 UART1 TX |
-| 8, GND | GND | Общая земля |
-| 1, +5 В | Оставить свободным | ESP32 питается через собственный USB |
-| 9, +3,3 В | Оставить свободным | Питание по этому проводу не используется |
+## Board profiles
 
-Распиновка со стороны Flipper сверена по GPIO-справочнику и таблице
-прошивки. Номера ESP берутся из `firmware/include/link_board.h`. Найди их
-на фактической ревизии платы перед подключением. [GPIO Flipper Zero](https://docs.flipper.net/zero/gpio-and-modules) · [Таблица GPIO F7](https://github.com/Next-Flip/Momentum-Firmware/blob/dev/targets/f7/furi_hal/furi_hal_resources.c) · [Схема Freenove FNK0085](https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board/blob/main/ESP32S3_Pinout.png)
+- **Freenove FNK0085 N8R8.** Main release target with 8 MB flash and 8 MB PSRAM. UART RX GPIO21, TX GPIO47, RGB LED GPIO48.
+- **Espressif ESP32-S3-DevKitC-1 v1.0 N8.** Experimental target with 8 MB flash and no PSRAM. Use the same UART pins after checking the revision. The onboard RGB LED uses GPIO48 on v1.0 and GPIO38 on v1.1. The supplied image targets v1.0. [DevKitC-1 pinout](https://docs.espressif.com/projects/esp-idf/en/v4.4.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html) · [Espressif board revisions](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/development-board.html)
 
-1. Проверь мультиметром соответствие жил и отсутствие перемычек между
-   землёй, TX и RX на отключённом переходнике.
-2. Загрузи прошивку ESP32 и установи FAP под установленную прошивку
-   Flipper. Для Freenove можно использовать файлы одной версии из
-   `builds/0.9.9-dev/`. [Установка](../install.md)
-3. Подай питание через USB ESP32. Открой Link и дождись строки
-   **ESP32-S3 connected**. Выбери **Hardware → Flipper UART → OK**.
-4. Если ответа нет, проверь общий GND, направление TX/RX, питание
-   модуля и совпадение версий. Параметры UART: **115200, 8N1**, без
-   RTS/CTS. На ESP32 нужны именно GPIO21/47. Контакты, подписанные
-   U0TX/U0RX, относятся к другому UART в этой сборке.
-
-GPIO48 на целевой Freenove используется командой Identify для встроенного
-RGB LED. Провод от Flipper к GPIO48 не нужен. При другой ревизии плата
-может иметь LED на другом контакте.
-
-## Другие ESP
-
-Плату переходника можно подключить к любой отладочной плате с доступным
-UART 3,3 В. Совместимость приложения зависит от прошивки модуля.
-
-- **Freenove FNK0085 N8R8.** Текущая цель сборки, UART RX GPIO21,
-  TX GPIO47, RGB LED GPIO48. Сверь свою ревизию с её распиновкой.
-- **Espressif ESP32-S3-DevKitC-1.** Ближайший вариант для переноса.
-  На опубликованной распиновке GPIO21 и GPIO47 выведены на гребёнку.
-  Используй RX GPIO21 и TX GPIO47 после проверки ревизии. На DevKitC-1
-  RGB LED на GPIO48 у v1.0 и на GPIO38 у v1.1. Для других модификаций
-  сверяй LED и доступные контакты по схеме. [Распиновка DevKitC-1](https://docs.espressif.com/projects/esp-idf/en/v4.4.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html) · [Ревизии LED](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/development-board.html)
-- **ESP32 и ESP32-C3.** Поддерживают Wi-Fi и BLE как семейства чипов.
-  Для WildBoar Link потребуется отдельная цель сборки, проверка SDK,
-  памяти, UART и драйверов радио. Готовый BIN Freenove предназначен
-  только для своей цели.
-- **ESP32-S2.** Имеет Wi-Fi, но не BLE. Подходит только как отдельный
-  порт с Wi-Fi после отключения BLE в коде и маске возможностей. [Сравнение чипов Espressif](https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32s3/hw-reference/chip-series-comparison.html)
-
-### Порядок переноса на ESP32-S3
-
-1. Возьми отладочную плату с известной маркировкой модуля, схемой и
-   USB-питанием. Узнай точные объёмы Flash и PSRAM.
-2. Добавь отдельный `[env:...]` в `firmware/platformio.ini` с профилем
-   PlatformIO этой платы. Сверь режим Flash/PSRAM и таблицу разделов
-   с её паспортом. Отдельный профиль Freenove нужен для сборки Freenove.
-3. Выбери два свободных GPIO, допускающих нужное направление сигнала.
-   На S3 служебный UART1 маршрутизируется через GPIO matrix. Не занимай
-   линии встроенной Flash/PSRAM, USB, загрузочные и уже подключённые
-   периферийные пины. В `firmware/include/link_board.h` задай значения
-   `LinkUartRx` и `LinkUartTx` для своей сборки. Для LED укажи
-   подтверждённый GPIO RGB или отключи Identify в сборке для платы
-   без такого светодиода. [Рекомендации Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
-4. Собери и прошей выбранную цель по её USB. Сначала выполни PING и
-   самотест, затем Wi-Fi и BLE. Для проверки памяти сравни значения на
-   экране с маркировкой модуля. Альтернативных готовых BIN в комплекте нет.
-
-### Пример профиля для DevKitC-1 N8
-
-Этот вариант для платы **N8 с 8 МБ Flash без PSRAM**. Для сборки с
-GPIO21/47 и LED на GPIO48 речь идёт о ревизии v1.0. Для v1.1 поправь
-`LinkRgbLed` на GPIO38 перед сборкой. На другой ревизии проверь схему.
-
-В исходниках уже есть профиль `s3-devkitc1-n8` в `firmware/platformio.ini`:
-
-```ini
-[env:s3-devkitc1-n8]
-extends = env:freenove-n8r8
-board = esp32-s3-devkitc-1
-```
+For a different ESP32-S3, identify the carrier and module, flash and PSRAM sizes, and available pins. Add a separate PlatformIO environment and verify its flash/PSRAM modes and partition table. Set `LinkUartRx`, `LinkUartTx` and the board LED configuration in `firmware/include/link_board.h`. Leave flash, PSRAM, USB and boot-strapping pins available for their hardware functions. Build, verify UART and self-test, then try Wi-Fi and BLE. ESP32, ESP32-C3 and ESP32-S2 need separate ports. ESP32-S2 does not provide BLE. [Espressif hardware guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
 
 ```sh
+pio run -d firmware -e freenove-n8r8
 pio run -d firmware -e s3-devkitc1-n8
-pio run -d firmware -e s3-devkitc1-n8 -t upload --upload-port <USB-порт-ESP32>
 ```
 
-Эта конфигурация собрана локально. UART, радио и LED на реальной
-DevKitC-1 ещё предстоит проверить. У N8 без PSRAM значение PSRAM на
-главном экране будет 0. Для N8R8 и других модулей подбирай отдельную
-конфигурацию Flash и PSRAM по их маркировке.
+## Adapter and enclosure files
 
-## Переходник rev A и корпус
+- [Revision A KiCad board](wildboar-link-uart-adapter-rev-a.kicad_pcb) is a 36 × 24 mm passive UART adapter. Fit two 1 × 3, 2.54 mm headers. Positions 1–3 are GND, Flipper TX / ESP RX, and Flipper RX / ESP TX. Power ESP32 separately.
+- [Revision B KiCad board](wildboar-link-uart-adapter-rev-b.kicad_pcb) uses two 1 × 4, 2.54 mm headers and adds a +5 V path through JP1 on position 4. Use a removable jumper.
 
-[Плата KiCad](wildboar-link-uart-adapter-rev-a.kicad_pcb) — пассивный
-переходник **36 × 24 мм** с двумя разъёмами **1 × 3, шаг 2,54 мм**.
-Он соединяет только GND и два сигнала UART. ESP32 по-прежнему питается
-через собственный USB. Плата рассчитана на короткие подписанные жгуты,
-крепление выполняется отдельно от разъёма Flipper.
-
-| Пин переходника | J1 FLIPPER | J2 ESP |
-| --- | --- | --- |
-| 1, квадратная площадка | GND (Flipper 8) | GND |
-| 2 | TX (Flipper 13) | RX (Freenove GPIO21) |
-| 3 | RX (Flipper 14) | TX (Freenove GPIO47) |
-
-Установи два разъёма 1 × 3, сделай два подписанных жгута и прозвони все
-три цепи от конца до конца. Закрепи ESP и переходник на стойках или на
-изолирующей монтажной площадке. Для корпуса оставь доступ к USB и Boot/Reset
-и свободную зону перед антенной по инструкции конкретной платы. Размеры
-корпуса определяются замером твоей ревизии ESP и штекера USB.
-
-Переходник показан как **прототип ревизии A**. Перед заказом нужен DRC в
-KiCad, сверка разъёмов с выбранными деталями и проверка макета. Изображение
-корпуса — концепт внешнего вида. Производственных Gerber и STL в комплекте
-нет.
+Use labeled harnesses, insulated mounting points and an antenna keep-out area according to the board documentation. Leave access to USB, BOOT and RESET. Run KiCad DRC, check footprints against physical parts and bench-test the prototype before ordering PCB fabrication. The enclosure illustration is a concept. Production Gerbers and STL files are outside this release.

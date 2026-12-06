@@ -1,32 +1,7 @@
-# Проверка защиты Wi-Fi
+# Read Wi-Fi security information
 
-На Flipper открой **Wi-Fi Security** кнопкой OK после подключения к ESP32-S3.
-Следующее нажатие OK запускает пассивный поиск 2,4 ГГц. Up и Down листают
-точки доступа. На экране видны SSID, BSSID, RSSI, канал и объявленный режим
-защиты. Второе нажатие OK во время поиска останавливает его.
+Open **Wi-Fi Networks**, start a passive scan and choose an access point. Link displays its SSID, BSSID, channel, RSSI and advertised security mode. Hidden access points can appear with a BSSID and a security label even when they do not advertise a network name.
 
-- `Open (no encryption)` — точка объявляет открытый режим без шифрования.
-- WEP, WPA и смешанный WPA/WPA2 помечаются как устаревшие.
-- WPA2 и WPA3 отображаются с указанием Personal, Enterprise или
-  переходного режима, когда этот признак сообщает драйвер ESP32.
-- `Unknown security` — режим требует сверки с настройками точки доступа.
+Use **Right → Wi-Fi channels** to group results by channel. With full scan support, ESP32 can return more than 24 records. If memory is limited, **Wi-Fi (partial)** indicates that only part of the scan was retained. **APs X/Y seen** distinguishes retained entries from detections. Results are limited by radio visibility and the ESP32-S3's 2.4 GHz band.
 
-Для проверки собственной сети сверь обнаруженный BSSID и режим с панелью
-роутера. Отдельно в панели проверь WPS, обновления прошивки, удалённое
-администрирование и изоляцию гостевой сети. Длина пароля, доступность
-сервисов и состояние клиентских устройств по радиообъявлению не определяются.
-
-## Полный просмотр с 0.4.1-dev
-
-Для поиска не нужно подключаться к точке или вводить пароль. ESP32
-слушает объявления на доступных ему каналах 2,4 ГГц. В выдачу попадают
-обнаруженные открытые, защищённые и скрытые точки. У скрытой точки можно
-увидеть BSSID и объявленный режим защиты. Имя доступно, если его объявляет
-сама точка.
-
-С обновлённой прошивкой ESP32 убран лимит первых 24 записей. Удерживай
-Up/Down для прокрутки. На записи нажми Right для просмотра сводки по
-каналам. После чтения списка строка `APs X/Y seen` показывает, сколько
-записей доступно из числа найденных. При нехватке памяти экран помечает
-результат `Wi-Fi (partial)`. Поиск ограничен радиовидимостью и диапазоном
-ESP32-S3. Устройство работает на 2,4 ГГц.
+Link supports open networks, WPA2/WPA3 Personal and mixed WPA/WPA2 Personal through WPA2. Joining a protected network requires its password. Scan results report what the access point advertises. Verify router configuration, software updates and guest isolation through your router's administration interface.

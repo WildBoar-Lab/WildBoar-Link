@@ -1,20 +1,14 @@
-# Подготовка к Flipper Apps Catalog
+# Draft Flipper Apps Catalog submission
 
-Категория Tools, ID wildboar_link. Имя, версия, автор и иконка
-указаны в `flipper/application.fam`. Иконка монохромная, 10 × 10 пикселей.
+The app ID is `wildboar_link` in Tools. The native monochrome icon is 10 × 10 pixels. The listing must state that it requires an external ESP32-S3 module.
 
-Проект использует внешнюю ESP32-S3. В описании каталога это условие
-указано отдельно, чтобы установившие FAP могли сразу подобрать плату.
-
-## Черновик манифеста
-
-Файл каталога `applications/Tools/wildboar_link/manifest.yml`:
+Catalog path `applications/Tools/wildboar_link/manifest.yml`.
 
 ```yaml
 sourcecode:
   type: git
   location:
-    origin: "<PUBLIC_GITHUB_REPOSITORY_URL>"
+    origin: "https://github.com/WildBoar-Lab/WildBoar-Link"
     commit_sha: "<FULL_COMMIT_SHA>"
     subdir: flipper
 short_description: Network diagnostics with ESP32-S3
@@ -28,8 +22,6 @@ screenshots:
   - flipper/screenshots/hardware.png
 ```
 
-Перед подачей нужно подтвердить лицензию, записать URL и SHA публичного
-репозитория, добавить снимок из qFlipper и выполнить сборку манифеста
-скриптом каталога. Черновик уже содержит категорию, идентификатор,
-подкаталог сборки и описание оборудования. Стабильную версию и её
-заметки внеси по итогам аппаратной приёмки. [Спецификация манифеста](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Manifest.md) · [Порядок подачи](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Contributing.md)
+Before submitting, confirm the license, set the exact source commit, capture the app on Flipper using qFlipper and validate the manifest with the catalog build tool. Use the final hardware acceptance record for the selected release.
+
+[Manifest reference](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Manifest.md) · [Contribution guide](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Contributing.md)
