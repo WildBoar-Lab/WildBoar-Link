@@ -1,0 +1,11 @@
+App(
+    appid="wildboar_link",
+    name="WildBoar Link",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="wildboar_link_app",
+    stack_size=7 * 1024,
+    fap_category="Tools",
+    fap_version="0.9",
+    fap_icon="wildboar_link.png",
+    fap_author="WildBoar Lab",
+)
