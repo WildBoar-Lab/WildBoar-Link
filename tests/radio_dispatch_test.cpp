@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <cassert>
+#include <cstdio>
 #include <esp_system.h>
 #include <esp_timer.h>
 #include <deque>
@@ -7,6 +8,7 @@
 #include "wblp.h"
 #include "wblp_hardware.h"
 #include "link_board.h"
+#include "link_build.h"
 #include "wifi_scan.h"
 #include "ble_scan.h"
 #include "network_station.h"
@@ -256,7 +258,11 @@ int main() {
     auto status = expect(WBLP_HW_STATUS_RESULT, uint8_t(esp_timer_get_time() / 1000000), WBLP_HW_STATUS_LEN);
     assert(wblp_u32(status.payload + WBLP_HW_UPTIME) == bootOffsetUs / 1000000);
     assert(status.payload[WBLP_HW_RESET] == WBLP_HW_RESET_BROWNOUT);
-    assert(status.payload[WBLP_HW_VERSION + 1] == 9);
+    unsigned major, minor, patch;
+    assert(std::sscanf(LINK_BUILD_VERSION, "%u.%u.%u", &major, &minor, &patch) == 3);
+    assert(status.payload[WBLP_HW_VERSION] == major);
+    assert(status.payload[WBLP_HW_VERSION + 1] == minor);
+    assert(status.payload[WBLP_HW_VERSION + 2] == patch);
     assert(status.payload[WBLP_HW_ACTIVE] == 0);
     assert(wblp_u32(status.payload + WBLP_HW_FREE_HEAP) == ESP.getFreeHeap());
     assert(wblp_u32(status.payload + WBLP_HW_MIN_HEAP) == ESP.getMinFreeHeap());
