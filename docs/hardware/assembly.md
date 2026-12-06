@@ -29,12 +29,40 @@ Unplug all ESP32 USB connections before closing JP1 or connecting the 5 V wire. 
 - **Freenove FNK0085 N8R8.** Main release target with 8 MB flash and 8 MB PSRAM. UART RX GPIO21, TX GPIO47, RGB LED GPIO48.
 - **Espressif ESP32-S3-DevKitC-1 v1.0 N8.** Experimental target with 8 MB flash and no PSRAM. Use the same UART pins after checking the revision. The onboard RGB LED uses GPIO48 on v1.0 and GPIO38 on v1.1. The supplied image targets v1.0. [DevKitC-1 pinout](https://docs.espressif.com/projects/esp-idf/en/v4.4.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html) · [Espressif board revisions](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/development-board.html)
 
-For a different ESP32-S3, identify the carrier and module, flash and PSRAM sizes, and available pins. Add a separate PlatformIO environment and verify its flash/PSRAM modes and partition table. Set `LinkUartRx`, `LinkUartTx` and the board LED configuration in `firmware/include/link_board.h`. Leave flash, PSRAM, USB and boot-strapping pins available for their hardware functions. Build, verify UART and self-test, then try Wi-Fi and BLE. ESP32, ESP32-C3 and ESP32-S2 need separate ports. ESP32-S2 does not provide BLE. [Espressif hardware guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
+### Source-build profiles
+
+- **Espressif ESP32-S3-DevKitC-1-N8R8** and **DevKitC-1U-N8R8**. Use `s3-devkitc1-n8r8` with 8 MB quad flash and 8 MB octal PSRAM. UART RX GPIO1, TX GPIO2. These signals avoid GPIO47/48, whose electrical configuration can vary across DevKitC-1 revisions. [Espressif board guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html)
+- **Seeed XIAO ESP32S3** with 8 MB flash and 8 MB PSRAM. Use `xiao-esp32s3`. Connect Flipper TX 13 to XIAO **D0/GPIO1** and Flipper RX 14 to **D1/GPIO2**. Power the XIAO over USB for the first test. Use a different board profile for the 16 MB Plus version. [Seeed pinout and board variants](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)
+
+These profiles share the same firmware source. The two additional profiles have been compiled and still require on-board UART, Wi-Fi and BLE tests. The downloads and browser installer offer the two named prebuilt images.
 
 ```sh
-pio run -d firmware -e freenove-n8r8
-pio run -d firmware -e s3-devkitc1-n8
+pio run -d firmware -e s3-devkitc1-n8r8
+pio run -d firmware -e xiao-esp32s3
 ```
+
+On a board selected for clean installation, verify its model, flash and security state as described in the [installation guide](../install.md). Then erase and upload with the same environment and port. For example:
+
+```sh
+pio run -d firmware -e xiao-esp32s3 -t erase --upload-port PORT
+pio run -d firmware -e xiao-esp32s3 -t upload --upload-port PORT
+```
+
+### Set up another ESP32-S3
+
+Choose a PlatformIO board definition matching the chip, flash size/mode, PSRAM size/mode and partition layout. Expose two usable **3.3 V** GPIOs for UART1 and a common ground. Check the board schematic for flash, PSRAM, USB, boot-strapping and peripheral reservations. Use separate USB power for the initial check.
+
+In a new PlatformIO environment, override UART and the optional addressable LED at build time. The values below are an example for a board verified to expose GPIO1/2:
+
+```ini
+build_flags =
+    -I../protocol/shared
+    -DLINK_UART_RX=1
+    -DLINK_UART_TX=2
+    -DLINK_RGB_LED=-1
+```
+
+With `LINK_RGB_LED=-1`, the module omits LED Identify capability. Wire Flipper TX to the configured ESP32 RX and Flipper RX to the configured ESP32 TX. After flashing, test UART PING, self-test, Wi-Fi and BLE on your board. ESP32, ESP32-C3 and ESP32-C6 require distinct firmware ports. ESP32-S2 has Wi-Fi and lacks BLE. [Espressif hardware guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
 
 ## Adapter and enclosure files
 

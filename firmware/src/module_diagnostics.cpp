@@ -69,18 +69,20 @@ bool ramProbe() {
 namespace module_diagnostics {
 
 void identify_init() {
-    neopixelWrite(LinkRgbLed, 0, 0, 0);
+    if(LinkHasRgbLed) neopixelWrite(LinkRgbLed, 0, 0, 0);
 }
 
 void identify_start() {
-    neopixelWrite(LinkRgbLed, 0, 0, 12);
-    identifyStarted = millis();
-    identifying = true;
+    if(LinkHasRgbLed) {
+        neopixelWrite(LinkRgbLed, 0, 0, 12);
+        identifyStarted = millis();
+        identifying = true;
+    }
 }
 
 void identify_stop() {
     if(!identifying) return;
-    neopixelWrite(LinkRgbLed, 0, 0, 0);
+    if(LinkHasRgbLed) neopixelWrite(LinkRgbLed, 0, 0, 0);
     identifying = false;
 }
 

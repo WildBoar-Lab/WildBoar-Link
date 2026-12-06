@@ -79,7 +79,7 @@ void dispatch(const WblpFrame& frame) {
     }
     case WBLP_GET_EXTRA_CAPS: {
         lastRequest = millis();
-        const uint8_t caps = WBLP_EXTRA_MDNS | WBLP_EXTRA_HARDWARE | WBLP_EXTRA_BLE_GATT | WBLP_EXTRA_BLE_CHAR | WBLP_EXTRA_BLE_READ | WBLP_EXTRA_LED | WBLP_EXTRA_HTTP_GET | WBLP_EXTRA_HTTP_PATH;
+        const uint8_t caps = WBLP_EXTRA_MDNS | WBLP_EXTRA_HARDWARE | WBLP_EXTRA_BLE_GATT | WBLP_EXTRA_BLE_CHAR | WBLP_EXTRA_BLE_READ | (LinkHasRgbLed ? WBLP_EXTRA_LED : 0) | WBLP_EXTRA_HTTP_GET | WBLP_EXTRA_HTTP_PATH;
         reply(WBLP_EXTRA_CAPS, frame.sequence, &caps, 1);
         break;
     }

@@ -21,3 +21,9 @@
 Открой **Apps → Tools → WildBoar Link**. На Home должна появиться информация об ESP32. В **Hardware → Flipper UART** нажми **OK** для пинга. В Wi-Fi выбери свою сеть и нажми **OK**. После выдачи IP кнопка **OK** открывает **Network Tools**.
 
 [Полная установка на английском](../install.md) · [Распиновка и файлы KiCad](../hardware/assembly.md) · [Английский changelog](../../CHANGELOG.md)
+
+## Своя ESP32-S3
+
+Для **DevKitC-1 N8R8** и **Seeed XIAO ESP32S3** есть отдельные профили сборки из исходников. В обоих профилях подключай Flipper TX 13 к ESP32 GPIO1 (RX), Flipper RX 14 к GPIO2 (TX) и Flipper GND 8 к GND. На XIAO это D0 и D1. Образы на сайте предназначены для двух указанных там плат.
+
+Для другой ESP32-S3 выбери профиль PlatformIO по чипу, Flash и PSRAM, затем задай `LINK_UART_RX`, `LINK_UART_TX` и `LINK_RGB_LED` в параметрах сборки. [Список профилей и команды сборки](../hardware/assembly.md#board-profiles)

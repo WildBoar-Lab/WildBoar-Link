@@ -39,7 +39,7 @@ Scan results remain available when returning to the list. If the module clears i
 ## Build from source
 
 - `flipper/` contains the FAP. Build with `ufbt` from that directory using the SDK that matches the target firmware.
-- `firmware/` contains the ESP32-S3 firmware. Run `pio run -d firmware -e freenove-n8r8` or use the experimental `s3-devkitc1-n8` environment.
+- `firmware/` contains the ESP32-S3 firmware. Run `pio run -d firmware -e freenove-n8r8` or choose a matching [board profile](docs/hardware/assembly.md#board-profiles). DevKitC-1 N8R8 and XIAO ESP32S3 have source-build profiles, and custom ESP32-S3 boards can set UART GPIOs and disable LED Identify with build flags.
 - `protocol/` contains the [WBLP UART specification](protocol/specification.md) and shared codec.
 - `tools/` contains the UART client, module simulator and release tooling. Run `bash tools/release/host-tests.sh` for host checks.
 

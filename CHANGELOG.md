@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add source-build profiles for DevKitC-1 N8R8 and XIAO ESP32S3. Let custom ESP32-S3 builds change UART pins and omit LED Identify through build flags.
+
 - Make English the default for the README, release documentation and Link pages on WildBoar Hub.
 - Add a branded antenna mark for the README and site. Publish an English wiring diagram and Flipper interface previews.
 
