@@ -1,6 +1,6 @@
 # WildBoar Link на русском
 
-[English documentation](../../README.md) · [Страница установки](https://wildboar-lab.github.io/WildBoar-Hub/ru/apps/wildboar-link) · [Готовые файлы](https://github.com/WildBoar-Lab/WildBoar-Link/releases/tag/v0.9.9-dev)
+[English documentation](../../README.md) · [Страница установки](https://wildboar-lab.github.io/WildBoar-Hub/ru/apps/wildboar-link) · [Готовые файлы](https://github.com/WildBoar-Lab/WildBoar-Link/releases/tag/v1.0.0-rc.1)
 
 ## Установка
 

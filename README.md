@@ -7,7 +7,7 @@
 <p align="center">Wi-Fi, Bluetooth LE and network diagnostics on Flipper Zero with an external ESP32-S3.</p>
 
 <p align="center">
-  <a href="https://github.com/WildBoar-Lab/WildBoar-Link/releases/tag/v0.9.9-dev">Download 0.9.9-dev</a> ·
+  <a href="https://github.com/WildBoar-Lab/WildBoar-Link/releases/tag/v1.0.0-rc.1">Download 1.0.0-rc.1</a> ·
   <a href="https://wildboar-lab.github.io/WildBoar-Hub/apps/wildboar-link#downloads">Install over USB</a> ·
   <a href="docs/install.md">Installation guide</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
@@ -43,4 +43,4 @@ Scan results remain available when returning to the list. If the module clears i
 - `protocol/` contains the [WBLP UART specification](protocol/specification.md) and shared codec.
 - `tools/` contains the UART client, module simulator and release tooling. Run `bash tools/release/host-tests.sh` for host checks.
 
-The download is a development release. The web USB workflow and the DevKitC-1 profile still need an end-to-end hardware check.
+The current download is the 1.0 release candidate. The web USB workflow and the DevKitC-1 profile still need an end-to-end hardware check.

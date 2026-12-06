@@ -27,7 +27,7 @@ python3 tools/release/package.py \
   --official-fap /path/to/official/wildboar_link.fap \
   --momentum-fap /path/to/momentum/wildboar_link.fap \
   --source-revision "$(git rev-parse HEAD)" \
-  --output-dir builds/0.9.9-dev
+  --output-dir builds/1.0.0-rc.1
 ```
 
 The archive contains both FAPs, the complete Freenove image at 0x0, INSTALL.md, a manifest and SHA-256 sums. The packager validates ELF metadata, target/API/version headers, ESP32 image segments and partition bounds. ZIP timestamps and file ordering are deterministic. Update `VERSION`, `protocol/shared/link_build.h` and the changelog together. If major/minor changes, update `flipper/application.fam` too.
@@ -35,7 +35,7 @@ The archive contains both FAPs, the complete Freenove image at 0x0, INSTALL.md, 
 Keep ZIP and .zip.sha256 from a trusted source in the same directory. Verify offline with:
 
 ```sh
-python3 tools/release/verify.py "$ARCHIVE" --expected-version 0.9.9-dev
+python3 tools/release/verify.py "$ARCHIVE" --expected-version 1.0.0-rc.1
 ```
 
 ## CI and owner approval
@@ -67,7 +67,7 @@ Complete ESP32, Official and Momentum results. Evidence paths are relative to th
 ## Preflight
 
 ```sh
-python3 tools/release/preflight.py "$ARCHIVE" --expected-version 0.9.9-dev \
+python3 tools/release/preflight.py "$ARCHIVE" --expected-version 1.0.0-rc.1 \
   --hardware-record acceptance.json --repository OWNER/REPO \
   --ci ci-run.json --approval owner-approval.json
 ```

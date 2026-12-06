@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 1.0.0-rc.1
+
+- Package the current Wi-Fi, Bluetooth LE, Network Tools, microSD storage, UART diagnostics and power controls as the 1.0 release candidate.
 - Add source-build profiles for DevKitC-1 N8R8 and XIAO ESP32S3. Let custom ESP32-S3 builds change UART pins and omit LED Identify through build flags.
 
 - Make English the default for the README, release documentation and Link pages on WildBoar Hub.

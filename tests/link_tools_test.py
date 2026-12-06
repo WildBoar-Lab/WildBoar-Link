@@ -74,7 +74,7 @@ class SerialIntegrationTest(unittest.TestCase):
         self.assertLessEqual(report["ping_min_ms"], report["ping_ms"])
         self.assertLessEqual(report["ping_ms"], report["ping_max_ms"])
         hardware = report["hardware"]
-        self.assertEqual(hardware["firmware"], "0.9.9")
+        self.assertEqual(hardware["firmware"], "1.0.0")
         self.assertEqual(hardware["uart_crc_errors"], 0)
         self.assertEqual(hardware["self_test"], {"crc": True, "codec": True, "ram": True})
 

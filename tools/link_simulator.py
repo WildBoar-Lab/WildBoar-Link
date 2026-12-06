@@ -41,7 +41,7 @@ class Module:
         if request.kind == Command.HW_STATUS:
             self.expires = now + 4
             metrics = HARDWARE.pack(
-                int(now - self.started), 1, 0, 9, 9, 0,
+                int(now - self.started), 1, 1, 0, 0, 0,
                 240 * 1024, 220 * 1024, 7 * 1024**2, 512, 256, 8, 0, 0, self.hello_count,
             )
             return Frame(Command.HW_STATUS_RESULT, request.sequence, metrics)
