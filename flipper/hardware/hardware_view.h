@@ -14,7 +14,7 @@ typedef struct {
     HardwarePowerAction power_action, power_confirmation;
     bool visible, linked, connected_before, capable, module_valid, have_ping, test_waiting;
     bool led_capable, led_waiting, led_requested;
-    bool power_requested, power_enabled, power_owned;
+    bool power_requested, power_enabled, power_owned, power_usb;
 } HardwareView;
 
 void hardware_view_draw(Canvas* canvas, const HardwareView* view);

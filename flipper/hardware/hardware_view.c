@@ -138,7 +138,11 @@ void hardware_view_draw(Canvas* canvas, const HardwareView* view) {
         }
         break;
     case HardwarePower:
-        if(view->power_confirmation == HardwarePowerOn) {
+        if(view->power_usb) {
+            canvas_draw_str(canvas, 2, 23, "Pin 1: 5V from USB");
+            canvas_draw_str(canvas, 2, 36, "Unplug USB to turn off");
+            controls = "< >: Page    Back: Exit";
+        } else if(view->power_confirmation == HardwarePowerOn) {
             canvas_draw_str(canvas, 2, 25, "Unplug ESP32 USB power.");
             canvas_draw_str(canvas, 2, 39, "Use a verified 5V adapter.");
             controls = "OK: Turn on  Back: Cancel";

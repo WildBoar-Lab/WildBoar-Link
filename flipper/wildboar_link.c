@@ -948,7 +948,7 @@ static void hardware_input(LinkApp* app, InputKey key, uint8_t* queued) {
     } else if(key == InputKeyLeft || key == InputKeyRight) {
         hw->page = (hw->page + (key == InputKeyRight ? 1 : HardwarePageCount - 1)) % HardwarePageCount;
     } else if(key == InputKeyOk) {
-        if(hw->page == HardwarePower) {
+        if(hw->page == HardwarePower && !hw->power_usb) {
             hw->power_confirmation = (hw->power_enabled || hw->power_requested) ?
                                          HardwarePowerOff : HardwarePowerOn;
         } else if(hw->page == HardwareLed && hw->linked && hw->led_capable && !hw->led_waiting) {
@@ -1375,16 +1375,20 @@ static bool process_saved_io(LinkApp* app) {
 static bool hardware_refresh(LinkApp* app, bool observe_power) {
     HardwareView* hw = &app->hardware;
     bool owned = hw->power_owned;
-    if(hw->power_action == HardwarePowerOn) {
-        if(!power_is_otg_enabled(app->power) && !furi_hal_power_is_otg_enabled()) {
+    const bool check_power = observe_power || hw->power_action != HardwarePowerNoAction;
+    const bool otg_active = check_power ? furi_hal_power_is_otg_enabled() : hw->power_enabled;
+    // OTG also drives VBUS. Read it as external power only when the boost is off.
+    const bool usb_power =
+        check_power ? !otg_active && furi_hal_power_get_usb_voltage() >= 4.0f : hw->power_usb;
+    if(!usb_power && hw->power_action == HardwarePowerOn) {
+        if(!power_is_otg_enabled(app->power) && !otg_active) {
             power_enable_otg(app->power, true);
             owned = true;
         }
-    } else if(hw->power_action == HardwarePowerOff) {
+    } else if(!usb_power && hw->power_action == HardwarePowerOff) {
         power_enable_otg(app->power, false);
         owned = false;
     }
-    const bool check_power = observe_power || hw->power_action != HardwarePowerNoAction;
     const bool requested = check_power ? power_is_otg_enabled(app->power) : hw->power_requested;
     const bool enabled = check_power ? furi_hal_power_is_otg_enabled() : hw->power_enabled;
     const bool linked = app->state == LinkOnline;
@@ -1393,13 +1397,15 @@ static bool hardware_refresh(LinkApp* app, bool observe_power) {
     const uint32_t dropped = app->rx_dropped, errors = app->rx_errors;
     const bool changed = hw->linked != linked || hw->capable != capable ||
                          hw->led_capable != led_capable || hw->power_owned != owned || hw->power_requested != requested ||
-                         hw->power_enabled != enabled || hw->dropped != dropped ||
+                         hw->power_enabled != enabled || hw->power_usb != usb_power || hw->dropped != dropped ||
                          hw->uart_errors != errors || hw->crc != app->decoder.crc_errors;
     furi_mutex_acquire(app->mutex, FuriWaitForever);
     hw->power_action = HardwarePowerNoAction;
     hw->power_owned = owned;
     hw->power_requested = requested;
     hw->power_enabled = enabled;
+    hw->power_usb = usb_power;
+    if(usb_power) hw->power_confirmation = HardwarePowerNoAction;
     hw->linked = linked;
     hw->capable = capable;
     hw->led_capable = led_capable;

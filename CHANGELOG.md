@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show when USB powers pin 1 and reserve the 5 V toggle for battery operation.
+
 ## 1.0.0-rc.1
 
 - Package the current Wi-Fi, Bluetooth LE, Network Tools, microSD storage, UART diagnostics and power controls as the 1.0 release candidate.
